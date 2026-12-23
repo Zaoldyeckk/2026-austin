@@ -1024,7 +1024,7 @@
       shareBtn.addEventListener('click', async () => {
         const shareUrl = window.location.origin + window.location.pathname;
         const shareData = {
-          title: 'things to do in Austin',
+          title: '2026 Austin',
           text: 'Dec 29 – Jan 2 · Five Austin spots, in order.',
           url: shareUrl,
         };

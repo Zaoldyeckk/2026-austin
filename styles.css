@@ -419,34 +419,130 @@ html[data-theme="bathe"] .paper-grain {
 }
 
 /* ============================================================
-   PAGE 2 — PUMP THE JAM · HOTEL SAN JOSÉ (Comic Animated Garden!)
+   PAGE 2 — PUMP THE JAM · HOTEL SAN JOSÉ (Borderless Textured Garden)
    ============================================================ */
 .hsj-layout {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 14px;
+  gap: 10px;
 }
 
-.garden-frame {
+.garden-stage {
+  position: relative;
   flex: 1 1 auto;
-  min-height: 230px;
+  min-height: 240px;
   width: 100%;
-  overflow: hidden;
-  border: 1.5px solid var(--hairline);
-  border-radius: 4px;
-  background-color: #ECE4CE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
   will-change: transform;
 }
 
-.garden-svg {
+.garden-scene {
+  position: relative;
+  width: min(100%, 390px);
+  height: 100%;
+  max-height: 410px;
+  aspect-ratio: 1 / 1;
+}
+
+.garden-canopy {
+  position: absolute;
+  will-change: transform;
+}
+
+.garden-canopy img,
+.garden-tables img {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+}
+
+.garden-canopy--left {
+  top: 2%;
+  left: -7%;
+  width: 66%;
+  z-index: 1;
+  transform-origin: 36% 88%;
+}
+
+.garden-canopy--right {
+  top: 1%;
+  right: -5%;
+  width: 50%;
+  z-index: 1;
+  transform-origin: 64% 94%;
+}
+
+.garden-breeze {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.breeze-leaf {
+  position: absolute;
+  display: block;
+  width: 12px;
+  height: 6px;
+  border-radius: 90% 10% 90% 10%;
+  background: radial-gradient(circle at 35% 35%, #9CA35D 0%, #6E763B 72%, rgba(86, 94, 46, 0.7) 100%);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.breeze-leaf--1 {
+  top: 28%;
+  left: 34%;
+}
+
+.breeze-leaf--2 {
+  top: 22%;
+  left: 62%;
+  width: 10px;
+  height: 5px;
+  background: radial-gradient(circle at 35% 35%, #B5A96A 0%, #7C8444 75%, rgba(88, 96, 48, 0.7) 100%);
+}
+
+.breeze-leaf--3 {
+  top: 38%;
+  left: 50%;
+  width: 9px;
+  height: 5px;
+}
+
+.garden-tables {
+  position: absolute;
+  left: 11%;
+  bottom: 0;
+  width: 78%;
+  z-index: 3;
+  will-change: transform;
+}
+
+.candle-glow {
+  position: absolute;
+  left: 55.2%;
+  top: 28.5%;
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  margin-top: -17px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 224, 152, 0.72) 0%, rgba(232, 168, 72, 0.28) 42%, rgba(232, 168, 72, 0) 76%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  will-change: transform, opacity;
 }
 
 /* ============================================================
-   PAGE 3 — STILL AUSTIN (Both real photos + smoking comic distiller)
+   PAGE 3 — STILL AUSTIN (Both real photos, clean editorial layout)
    ============================================================ */
 .still-layout {
   display: flex;
@@ -460,26 +556,6 @@ html[data-theme="bathe"] .paper-grain {
   flex: 1 1 auto;
   min-height: 240px;
   width: 100%;
-}
-
-.distiller-art {
-  position: absolute;
-  top: -4px;
-  right: -6px;
-  width: 44%;
-  height: 54%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.distiller-svg {
-  width: 100%;
-  height: 100%;
-  max-width: 170px;
-  overflow: visible;
 }
 
 .still-photo-tall {
@@ -520,59 +596,63 @@ html[data-theme="bathe"] .paper-grain {
 }
 
 /* ============================================================
-   PAGE 4 — BATHE (Exact 03 HEAT sauna photo + comic animation beside it!)
+   PAGE 4 — BATHE (Borderless Obsidian Sauna + Cold Plunge Study)
    ============================================================ */
 .bathe-layout {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
 }
 
-.bathe-stage {
+.bathe-sanctuary {
+  position: relative;
   flex: 1 1 auto;
-  min-height: 230px;
-  display: grid;
-  grid-template-columns: 1.55fr 0.78fr;
-  gap: 10px;
-  align-items: center;
-}
-
-.bathe-photo {
+  min-height: 250px;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  max-height: 300px;
-  overflow: hidden;
-  border-radius: 3px;
-  border: 1px solid var(--hairline);
-  background-color: var(--surface);
-  will-change: transform;
-}
-
-.bathe-photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-.bathe-comic {
-  width: 100%;
-  height: 100%;
-  max-height: 320px;
   display: flex;
   align-items: center;
   justify-content: center;
-  pointer-events: none;
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
   will-change: transform;
 }
 
-.bathe-svg {
+.bathe-pool {
+  position: relative;
+  width: min(92vw, 370px);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bathe-stones {
+  position: relative;
+  display: block;
   width: 100%;
   height: 100%;
-  max-width: 165px;
-  overflow: visible;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.bathe-stones img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.bathe-canvas {
+  position: absolute;
+  inset: -16% -12% -8% -12%;
+  width: 124%;
+  height: 124%;
+  z-index: 2;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 68% 66% at 50% 54%, #000 50%, rgba(0, 0, 0, 0.72) 72%, transparent 98%);
+  mask-image: radial-gradient(ellipse 68% 66% at 50% 54%, #000 50%, rgba(0, 0, 0, 0.72) 72%, transparent 98%);
 }
 
 /* ============================================================
@@ -826,8 +906,13 @@ a:focus-visible {
     align-items: center;
   }
 
-  .garden-frame {
+  .garden-stage {
     height: 100%;
+    max-height: calc(100dvh - 180px);
+  }
+
+  .garden-scene {
+    width: min(100%, 540px);
     max-height: calc(100dvh - 190px);
   }
 
@@ -844,42 +929,21 @@ a:focus-visible {
     max-height: calc(100dvh - 190px);
   }
 
-  .distiller-art {
-    width: 42%;
-    height: 56%;
-    top: -10px;
-    right: 0;
-  }
-
-  .distiller-svg {
-    max-width: 215px;
-  }
-
   /* Stop 4: Bathe desktop */
   .bathe-layout {
     display: grid;
-    grid-template-columns: 1.25fr 0.8fr;
+    grid-template-columns: 1.2fr 0.85fr;
     gap: 48px;
     align-items: center;
   }
 
-  .bathe-stage {
+  .bathe-sanctuary {
     height: 100%;
-    max-height: calc(100dvh - 190px);
-    grid-template-columns: 1.5fr 0.75fr;
-    gap: 20px;
+    max-height: calc(100dvh - 180px);
   }
 
-  .bathe-photo {
-    max-height: 440px;
-  }
-
-  .bathe-comic {
-    max-height: 400px;
-  }
-
-  .bathe-svg {
-    max-width: 210px;
+  .bathe-pool {
+    width: min(100%, 520px);
   }
 
   /* Stop 5: Leona desktop */

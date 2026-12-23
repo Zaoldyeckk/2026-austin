@@ -171,24 +171,14 @@
       const POOL_Y0 = 0.1290;
       const POOL_S = 0.8065;
 
-      // Exact analytic silhouette of the 5 wet volcanic basalt stones in pool coordinates (0..1)
-      const stoneSilhouettes = [
-        { cx: 0.500, cy: 0.338, rx: 0.156, ry: 0.106, rot: 0 },
-        { cx: 0.495, cy: 0.478, rx: 0.212, ry: 0.116, rot: 0 },
-        { cx: 0.258, cy: 0.506, rx: 0.136, ry: 0.118, rot: -0.36 },
-        { cx: 0.678, cy: 0.412, rx: 0.128, ry: 0.088, rot: 0.22 },
-        { cx: 0.422, cy: 0.690, rx: 0.174, ry: 0.132, rot: 0.10 },
-        { cx: 0.708, cy: 0.602, rx: 0.158, ry: 0.116, rot: 0.20 },
-      ];
-
       function spawnSteam(prewarmed, isWisp) {
-        const life = isWisp ? 5.0 + Math.random() * 3.2 : 6.4 + Math.random() * 4.2;
+        const life = isWisp ? 5.2 + Math.random() * 3.2 : 6.6 + Math.random() * 4.2;
         const age = prewarmed ? Math.random() * life : 0;
         return {
           isWisp,
-          x: 0.40 + Math.random() * 0.20,
-          y: isWisp ? 0.48 + Math.random() * 0.10 : 0.46 + Math.random() * 0.12,
-          vx: (Math.random() - 0.5) * 0.011,
+          x: 0.36 + Math.random() * 0.28,
+          y: isWisp ? 0.44 + Math.random() * 0.11 : 0.42 + Math.random() * 0.12,
+          vx: (Math.random() - 0.5) * 0.012,
           vy: isWisp ? -(0.048 + Math.random() * 0.026) : -(0.036 + Math.random() * 0.022),
           driftAmp: 0.018 + Math.random() * 0.024,
           driftFreq: 0.6 + Math.random() * 0.65,
@@ -206,14 +196,14 @@
       for (let i = 0; i < 14; i += 1) steamPlumes.push(spawnSteam(true, false));
       for (let i = 0; i < 10; i += 1) steamPlumes.push(spawnSteam(true, true));
 
-      // Natural plunge-pool ripple origins in the open obsidian water surrounding the stones
+      // Natural cold-plunge ripple origins in the dark obsidian water surrounding the wooden basket base
       const dropZones = [
-        { x: 0.50, y: 0.63, startR: 0.26, maxR: 0.46, encircling: true },
-        { x: 0.19, y: 0.69, startR: 0.014, maxR: 0.21, encircling: false },
-        { x: 0.82, y: 0.67, startR: 0.014, maxR: 0.20, encircling: false },
-        { x: 0.54, y: 0.84, startR: 0.014, maxR: 0.24, encircling: false },
-        { x: 0.28, y: 0.80, startR: 0.014, maxR: 0.22, encircling: false },
-        { x: 0.74, y: 0.78, startR: 0.014, maxR: 0.21, encircling: false },
+        { x: 0.50, y: 0.70, startR: 0.25, maxR: 0.46, encircling: true },
+        { x: 0.20, y: 0.72, startR: 0.014, maxR: 0.21, encircling: false },
+        { x: 0.81, y: 0.71, startR: 0.014, maxR: 0.21, encircling: false },
+        { x: 0.52, y: 0.85, startR: 0.014, maxR: 0.23, encircling: false },
+        { x: 0.27, y: 0.81, startR: 0.014, maxR: 0.22, encircling: false },
+        { x: 0.74, y: 0.80, startR: 0.014, maxR: 0.21, encircling: false },
       ];
 
       function spawnRipple(customX, customY, preAge = 0, forceEncircling = false) {
@@ -230,17 +220,17 @@
           life: isEncircling ? 5.6 : 3.8 + Math.random() * 1.1,
           startR: isEncircling ? 0.25 : 0.014,
           maxR: isEncircling ? 0.46 : zone.maxR,
-          strength: isEncircling ? 0.78 : 0.82 + Math.random() * 0.18,
+          strength: isEncircling ? 0.80 : 0.84 + Math.random() * 0.16,
           warmTint: isEncircling ? 0.55 : 0.28,
         });
         if (ripples.length > 9) ripples.shift();
       }
 
       // Pre-warm calm overlapping cold-plunge ripples for instant poise on frame 1
-      spawnRipple(0.50, 0.63, 1.3, true);
-      spawnRipple(0.50, 0.63, 3.6, true);
-      spawnRipple(0.20, 0.70, 0.9, false);
-      spawnRipple(0.79, 0.69, 2.0, false);
+      spawnRipple(0.50, 0.70, 1.3, true);
+      spawnRipple(0.50, 0.70, 3.6, true);
+      spawnRipple(0.20, 0.73, 0.9, false);
+      spawnRipple(0.80, 0.72, 2.0, false);
 
       function resize() {
         const rect = canvas.getBoundingClientRect();
@@ -268,7 +258,7 @@
         ctx.clearRect(0, 0, width, height);
         wctx.clearRect(0, 0, width, height);
 
-        const aspectY = 0.36; // Exact 3/4 overhead water perspective matching the basalt stones
+        const aspectY = 0.36; // Exact 3/4 overhead water perspective matching the sauna basket base
 
         // 1. Render cold-plunge concentric water ripples onto offscreen waterBuf
         nextDropIn -= dt;
@@ -306,7 +296,7 @@
             wctx.fill();
           }
 
-          // Soft liquid specular wave crests + velvet dark troughs (no harsh wireframe strokes)
+          // Soft liquid specular wave crests + velvet dark troughs
           const harmonics = [
             { mult: 1.0, alpha: 1.0, glowW: 7.5, crestW: 1.45 },
             { mult: 0.80, alpha: 0.55, glowW: 5.0, crestW: 1.0 },
@@ -318,7 +308,6 @@
             if (rx < 4) return;
             const a = fade * h.alpha;
 
-            // Broad liquid light reflection sheen along the wave slope
             const glowGrad = wctx.createLinearGradient(cx - rx, cy - ry, cx + rx, cy + ry);
             glowGrad.addColorStop(0, `rgba(160, 186, 198, ${a * 0.04})`);
             glowGrad.addColorStop(0.28, `rgba(190, 212, 222, ${a * 0.18})`);
@@ -331,14 +320,12 @@
             wctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
             wctx.stroke();
 
-            // Delicate dark water trough inside the crest for physical depth
             wctx.strokeStyle = `rgba(5, 5, 5, ${a * 0.45})`;
             wctx.lineWidth = h.crestW * 2.1;
             wctx.beginPath();
             wctx.ellipse(cx, cy + 1.4, rx * 0.985, ry * 0.985, 0, 0, Math.PI * 2);
             wctx.stroke();
 
-            // Fine cool-ice & warm-brass glancing specular crest highlight
             const crestGrad = wctx.createLinearGradient(cx - rx, cy - ry, cx + rx, cy + ry);
             crestGrad.addColorStop(0, `rgba(184, 206, 216, ${a * 0.08})`);
             crestGrad.addColorStop(0.30, `rgba(214, 228, 234, ${a * 0.42})`);
@@ -353,34 +340,41 @@
           });
         }
 
-        // Occlude water ripples behind all 5 solid volcanic stones so ripples wrap cleanly around each waterline!
+        // Occlude water ripples cleanly behind the slatted cedar wooden sauna basket & stones!
         wctx.globalCompositeOperation = 'destination-out';
-        wctx.filter = 'blur(3.5px)';
+        wctx.filter = 'blur(3px)';
         wctx.fillStyle = '#000';
-        stoneSilhouettes.forEach((st) => {
-          const sx = (POOL_X0 + st.cx * POOL_S) * width;
-          const sy = (POOL_Y0 + st.cy * POOL_S) * height;
-          const srx = st.rx * POOL_S * width;
-          const sry = st.ry * POOL_S * height;
-          wctx.beginPath();
-          wctx.ellipse(sx, sy, srx, sry, st.rot, 0, Math.PI * 2);
-          wctx.fill();
-        });
+        const bx = (POOL_X0 + 0.50 * POOL_S) * width;
+        const bTopY = (POOL_Y0 + 0.455 * POOL_S) * height;
+        const bBotY = (POOL_Y0 + 0.675 * POOL_S) * height;
+        const bRadX = 0.258 * POOL_S * width;
+        const bTopRadY = 0.165 * POOL_S * height;
+        const bBotRadY = 0.132 * POOL_S * height;
+        // Upper stone mound & wooden rim
+        wctx.beginPath();
+        wctx.ellipse(bx, bTopY, bRadX, bTopRadY, 0, 0, Math.PI * 2);
+        wctx.fill();
+        // Slatted cylindrical wooden wall
+        wctx.fillRect(bx - bRadX, bTopY, bRadX * 2, bBotY - bTopY);
+        // Circular wet basket base resting in the dark water
+        wctx.beginPath();
+        wctx.ellipse(bx, bBotY, bRadX * 0.95, bBotRadY, 0, 0, Math.PI * 2);
+        wctx.fill();
         wctx.filter = 'none';
         wctx.restore();
 
-        // Composite stone-occluded cold-plunge water ripples onto main canvas
+        // Composite basket-occluded cold-plunge water ripples onto main canvas
         ctx.drawImage(waterBuf, 0, 0, width, height);
 
-        // 2. Subtle warm sauna thermal ember breath tucked deep in the lower basalt crevice
+        // 2. Subtle warm sauna thermal ember breath deep inside the stacked volcanic stones
         const breath = 0.5 + 0.5 * Math.sin(time * ((Math.PI * 2) / 5.4));
-        const emberX = (POOL_X0 + 0.515 * POOL_S) * width;
-        const emberY = (POOL_Y0 + 0.595 * POOL_S) * height;
-        const emberR = width * (0.145 + breath * 0.028);
+        const emberX = (POOL_X0 + 0.51 * POOL_S) * width;
+        const emberY = (POOL_Y0 + 0.515 * POOL_S) * height;
+        const emberR = width * (0.14 + breath * 0.028);
         ctx.save();
         ctx.globalCompositeOperation = 'screen';
         const emberGrad = ctx.createRadialGradient(emberX, emberY, 2, emberX, emberY, emberR);
-        emberGrad.addColorStop(0, `rgba(220, 152, 66, ${0.18 + breath * 0.09})`);
+        emberGrad.addColorStop(0, `rgba(224, 152, 62, ${0.19 + breath * 0.09})`);
         emberGrad.addColorStop(0.45, `rgba(198, 134, 62, ${0.07 + breath * 0.04})`);
         emberGrad.addColorStop(1, 'rgba(198, 134, 62, 0)');
         ctx.fillStyle = emberGrad;
@@ -389,7 +383,7 @@
         ctx.fill();
         ctx.restore();
 
-        // 3. Rising volumetric sauna steam curling smoothly up from the heated basalt stones
+        // 3. Rising volumetric sauna steam curling smoothly up from the hot basalt stones
         ctx.save();
         ctx.globalCompositeOperation = 'screen';
         for (let i = 0; i < steamPlumes.length; i += 1) {
@@ -810,11 +804,20 @@
       }
 
       if (index === 2) {
+        const ground = slide.querySelector('.garden-ground');
         const leftTree = slide.querySelector('.garden-canopy--left');
         const rightTree = slide.querySelector('.garden-canopy--right');
         const tables = slide.querySelector('.garden-tables');
         const reveals = slide.querySelectorAll('[data-reveal]');
 
+        if (ground) {
+          tl.fromTo(
+            ground,
+            { y: 24 * dir, scale: 0.96, autoAlpha: 0 },
+            { y: 0, scale: 1, autoAlpha: 1, duration: 0.78, ease: 'power3.out' },
+            0.08
+          );
+        }
         tl.fromTo(
           leftTree,
           { x: -24, y: 36 * dir, autoAlpha: 0 },
@@ -868,7 +871,7 @@
         return;
       }
 
-      // Stops 3 (Still Austin photos) & 4 (Bathe borderless volcanic stones + live water/steam canvas)
+      // Stops 3 (Still Austin photos) & 4 (Bathe borderless wooden sauna basket + live water/steam canvas)
       const frames = slide.querySelectorAll('[data-parallax]');
       const reveals = slide.querySelectorAll('[data-reveal]');
 
@@ -952,7 +955,7 @@
             outgoing.hidden = true;
             if (outInner) gsap.set(outInner, { clearProps: 'transform,opacity' });
             gsap.set(
-              outgoing.querySelectorAll('[data-parallax], [data-reveal], .vinyl-slot, .cover-line, .leona-band, .garden-canopy, .garden-tables'),
+              outgoing.querySelectorAll('[data-parallax], [data-reveal], .vinyl-slot, .cover-line, .leona-band, .garden-ground, .garden-canopy, .garden-tables'),
               { clearProps: 'transform,opacity,visibility' }
             );
           }

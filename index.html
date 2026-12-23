@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>things to do in Austin</title>
-  <meta name="description" content="Dec 29 – Jan 2. Five Austin stops, in order: Only the Wild Ones × The Butcher's Daughter, Pump the Jam at Hotel San José, Still Austin, Bathe, and Leona Botanical Café." />
+  <meta name="description" content="Dec 29 – Jan 2. Five Austin spots, in order." />
   <meta name="theme-color" content="#E7DEC9" id="meta-theme-color" />
   <meta name="apple-mobile-web-app-title" content="Austin" />
 
@@ -12,27 +12,27 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://zaoldyeckk.github.io/austin-trip-guide/" />
   <meta property="og:title" content="things to do in Austin" />
-  <meta property="og:description" content="Dec 29 – Jan 2 · Five stops, in order." />
+  <meta property="og:description" content="Dec 29 – Jan 2 · Five Austin spots, in order." />
   <meta property="og:image" content="https://zaoldyeckk.github.io/austin-trip-guide/images/og-cover.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Sunlit Austin limestone courtyard with live oak shadows and desert agave" />
+  <meta property="og:image:alt" content="Sculptural natural wine bottle on warm sand paper — things to do in Austin" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="things to do in Austin" />
-  <meta name="twitter:description" content="Dec 29 – Jan 2 · Five stops, in order." />
+  <meta name="twitter:description" content="Dec 29 – Jan 2 · Five Austin spots, in order." />
   <meta name="twitter:image" content="https://zaoldyeckk.github.io/austin-trip-guide/images/og-cover.jpg" />
 
-  <link rel="preload" as="image" href="images/cover.webp" type="image/webp" />
+  <link rel="preload" as="image" href="images/venues/wine-bottle.webp" type="image/webp" />
   <link rel="stylesheet" href="fonts/fonts.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Accessible WeChat crawler thumbnail fallback -->
+  <!-- WeChat share thumbnail fallback -->
   <div class="wechat-share-thumb" aria-hidden="true">
     <img src="images/wechat-thumb.jpg" alt="" width="400" height="400" />
   </div>
 
-  <!-- Subtle uncoated paper grain overlay -->
+  <!-- Tactile matte paper texture -->
   <div class="paper-grain" aria-hidden="true"></div>
 
   <div class="deck" id="deck">
@@ -41,225 +41,274 @@
         Austin
       </button>
       <div class="topbar-right">
-        <span class="topbar-dates" id="topbar-context">Dec 29 – Jan 2</span>
-        <button type="button" class="topbar-share" id="share-btn" aria-label="Share this Austin guide">
+        <span class="topbar-context" id="topbar-context">Dec 29 – Jan 2</span>
+        <button type="button" class="topbar-share" id="share-btn" aria-label="Share this guide">
           Share
         </button>
       </div>
     </header>
 
     <main class="stage" id="stage" aria-live="polite">
-      <!-- Page 0: Cover -->
-      <section class="slide is-active" data-index="0" data-slug="cover" data-theme="cover" aria-label="Cover: things to do in Austin">
-        <div class="slide-grid">
-          <div class="plate-wrap" data-tap-stage>
-            <div class="plate">
-              <picture>
-                <source srcset="images/cover.webp" type="image/webp" />
-                <img src="images/cover.jpg" alt="Sunlit Austin pale limestone wall with dappled live oak shadows and a terracotta agave planter" width="864" height="1152" decoding="async" fetchpriority="high" />
-              </picture>
-            </div>
+      <!-- PAGE 0: COVER (Yevgeniya Grab-inspired staggered display type + sculptural wine bottle) -->
+      <section class="slide slide--cover is-active" data-index="0" data-slug="cover" data-theme="cover" aria-label="Cover: things to do in Austin">
+        <div class="slide-inner cover-stage" data-drag-layer>
+          <div class="cover-bottle-wrap" data-parallax="1.35">
+            <picture>
+              <source srcset="images/venues/wine-bottle.webp" type="image/webp" />
+              <img class="cover-bottle" src="images/venues/wine-bottle.png" alt="Natural amber wine bottle with terracotta wax seal" width="210" height="901" decoding="async" fetchpriority="high" />
+            </picture>
           </div>
 
-          <div class="copy-col">
-            <div class="copy-inner">
-              <h1 class="display-title" data-reveal>things to do in Austin</h1>
-              <p class="lead" data-reveal>Five spots for the trip, in order.</p>
-              <div class="actions" data-reveal>
-                <button type="button" class="cta-primary" id="start-btn">Start</button>
-                <span class="gesture-hint" id="gesture-hint">Swipe or tap</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+          <h1 class="cover-title" id="cover-title" aria-label="pour slow, stay late — things to do in Austin.">
+            <span class="cover-line cover-line--1" data-split-line>pour slow,</span>
+            <span class="cover-line cover-line--2" data-split-line>stay late —</span>
+            <span class="cover-line cover-line--3" data-split-line>things to do</span>
+            <span class="cover-line cover-line--4" data-split-line>in Austin.</span>
+          </h1>
 
-      <!-- Page 1: Only the Wild Ones × The Butcher's Daughter -->
-      <section class="slide" data-index="1" data-slug="wild-ones" data-theme="wild-ones" aria-label="1. Only the Wild Ones × The Butcher's Daughter" hidden>
-        <div class="slide-grid">
-          <div class="plate-wrap" data-tap-stage>
-            <div class="plate">
-              <picture>
-                <source srcset="images/wild-ones.webp" type="image/webp" />
-                <img src="images/wild-ones.jpg" alt="Outdoor limestone wine bar with live-edge cedar vinyl turntable, wood horn speaker, natural orange wine, and olive branches" width="864" height="1152" loading="lazy" decoding="async" />
-              </picture>
-            </div>
-          </div>
-
-          <div class="copy-col">
-            <div class="copy-inner">
-              <h2 class="display-title" data-reveal>Only the Wild Ones × The Butcher’s Daughter</h2>
-              <p class="lead" data-reveal>Vinyl listening and wine bar from LA, hosting a New Year’s Eve dinner and house party next door.</p>
-              <dl class="facts" data-reveal>
-                <div class="fact-row">
-                  <dt>NYE</dt>
-                  <dd>Dec 31 · Dinner until 8:30 pm · Party 9–2</dd>
-                </div>
-                <div class="fact-row">
-                  <dt>Sound</dt>
-                  <dd>Maust &amp; Jonny No Mates · Midnight bubbles</dd>
-                </div>
-                <div class="fact-row">
-                  <dt>Place</dt>
-                  <dd>1600 S Congress Ave</dd>
-                </div>
-              </dl>
-              <div class="actions" data-reveal>
-                <a class="text-link is-primary" href="https://www.sevenrooms.com/explore/butchersdaughteraustin/reservations/create/search" target="_blank" rel="noopener noreferrer">Reserve on SevenRooms</a>
-                <a class="text-link" href="https://www.onlythewildones.com/austin" target="_blank" rel="noopener noreferrer">Only the Wild Ones</a>
-              </div>
-            </div>
+          <div class="cover-cue" id="gesture-hint" data-reveal>
+            <span class="cue-line" aria-hidden="true"></span>
+            <span>Swipe or tap</span>
           </div>
         </div>
       </section>
 
-      <!-- Page 2: Pump the Jam at Hotel San José -->
-      <section class="slide" data-index="2" data-slug="san-jose" data-theme="san-jose" aria-label="2. Pump the Jam at Hotel San José" hidden>
-        <div class="slide-grid">
-          <div class="plate-wrap" data-tap-stage>
-            <div class="plate">
+      <!-- PAGE 1: ONLY THE WILD ONES × THE BUTCHER'S DAUGHTER (Three spinning vinyls presentation) -->
+      <section class="slide slide--wild-ones" data-index="1" data-slug="wild-ones" data-theme="wild-ones" aria-label="1. Only the Wild Ones × The Butcher's Daughter" hidden>
+        <div class="slide-inner wild-layout" data-drag-layer>
+          <div class="wild-head">
+            <h2 class="display-title" data-reveal>Only the Wild Ones × The Butcher’s Daughter</h2>
+            <p class="spot-desc" data-reveal>Vinyl listening + wine bar, from LA</p>
+          </div>
+
+          <div class="vinyl-trio" data-parallax="1.3" aria-label="Three vinyl records for LA, Austin, and New York">
+            <div class="vinyl-slot vinyl-slot--la">
               <picture>
-                <source srcset="images/san-jose.webp" type="image/webp" />
-                <img src="images/san-jose.jpg" alt="Twilight courtyard at Hotel San José with sage-olive door, glowing bamboo, two coupe cocktails, and a flash tattoo line drawing card" width="864" height="1152" loading="lazy" decoding="async" />
+                <source srcset="images/venues/vinyl-la.webp" type="image/webp" />
+                <img class="vinyl-disc" src="images/venues/vinyl-la.png" alt="LA vinyl record" width="520" height="520" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <div class="vinyl-slot vinyl-slot--atx">
+              <picture>
+                <source srcset="images/venues/vinyl-atx.webp" type="image/webp" />
+                <img class="vinyl-disc" src="images/venues/vinyl-atx.png" alt="Austin vinyl record" width="520" height="520" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <div class="vinyl-slot vinyl-slot--nyc">
+              <picture>
+                <source srcset="images/venues/vinyl-nyc.webp" type="image/webp" />
+                <img class="vinyl-disc" src="images/venues/vinyl-nyc.png" alt="New York vinyl record" width="520" height="520" loading="lazy" decoding="async" />
               </picture>
             </div>
           </div>
 
-          <div class="copy-col">
-            <div class="copy-inner">
-              <h2 class="display-title" data-reveal>Pump the Jam</h2>
+          <div class="wild-bottom">
+            <div class="wild-booth" data-parallax="1.15">
+              <picture>
+                <source srcset="images/venues/otwo-austin.webp" type="image/webp" />
+                <img src="images/venues/otwo-austin.jpg" alt="Only the Wild Ones Austin outdoor turntable booth and wood speakers" width="1200" height="800" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+
+            <dl class="meta-grid" data-reveal>
+              <div class="meta-item">
+                <dt>When</dt>
+                <dd>NYE</dd>
+              </div>
+              <div class="meta-item">
+                <dt>Location</dt>
+                <dd>1600 S Congress Ave</dd>
+              </div>
+              <div class="meta-item">
+                <dt>Website</dt>
+                <dd class="meta-links">
+                  <a href="https://www.onlythewildones.com/austin" target="_blank" rel="noopener noreferrer">onlythewildones.com</a>
+                  <a href="https://www.sevenrooms.com/explore/butchersdaughteraustin/reservations/create/search" target="_blank" rel="noopener noreferrer">SevenRooms</a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2: PUMP THE JAM · HOTEL SAN JOSÉ (Bunkhouse architectural diptych + olive-ochre rules) -->
+      <section class="slide slide--san-jose" data-index="2" data-slug="san-jose" data-theme="san-jose" aria-label="2. Pump the Jam at Hotel San José" hidden>
+        <div class="slide-inner hsj-layout" data-drag-layer>
+          <div class="hsj-top-frame" data-parallax="1.25">
+            <picture>
+              <source srcset="images/venues/hsj-courtyard.webp" type="image/webp" />
+              <img src="images/venues/hsj-courtyard.jpg" alt="Hotel San José ivy courtyard on South Congress" width="1200" height="869" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+
+          <div class="hsj-band">
+            <div class="hsj-titles">
+              <h2 class="display-title" data-reveal>PUMP THE JAM</h2>
               <p class="venue-sub" data-reveal>Hotel San José</p>
-              <p class="lead" data-reveal>Courtyard NYE party with 90s DJs, all-night drinks, and flash tattoos by Tiny Zaps.</p>
-              <dl class="facts" data-reveal>
-                <div class="fact-row">
-                  <dt>NYE</dt>
-                  <dd>Thu Dec 31 · 8 pm – 1 am · Free with RSVP</dd>
-                </div>
-                <div class="fact-row">
-                  <dt>Lineup</dt>
-                  <dd>DJs Tad Aggin &amp; Planet Dev</dd>
-                </div>
-                <div class="fact-row">
-                  <dt>Place</dt>
-                  <dd>1316 S Congress Ave</dd>
-                </div>
-              </dl>
-              <div class="actions" data-reveal>
-                <a class="text-link is-primary" href="https://www.eventbrite.com/e/pump-the-jam-tickets-2005993242789" target="_blank" rel="noopener noreferrer">RSVP on Eventbrite</a>
-                <a class="text-link" href="https://www.bunkhousehotels.com/hotel-san-jose" target="_blank" rel="noopener noreferrer">Hotel San José</a>
-              </div>
             </div>
+            <p class="spot-desc" data-reveal>DJ + drinks + flash tattoo</p>
+          </div>
+
+          <div class="hsj-lower">
+            <div class="hsj-sub-frame" data-parallax="1.45">
+              <picture>
+                <source srcset="images/venues/hsj-evening.webp" type="image/webp" />
+                <img src="images/venues/hsj-evening.jpg" alt="Evening courtyard party under lights at Hotel San José" width="960" height="1200" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+
+            <dl class="meta-stack" data-reveal>
+              <div class="meta-item">
+                <dt>When</dt>
+                <dd>NYE</dd>
+              </div>
+              <div class="meta-item">
+                <dt>Location</dt>
+                <dd>1316 S Congress Ave</dd>
+              </div>
+              <div class="meta-item">
+                <dt>Website</dt>
+                <dd class="meta-links">
+                  <a href="https://www.eventbrite.com/e/pump-the-jam-tickets-2005993242789" target="_blank" rel="noopener noreferrer">Eventbrite RSVP</a>
+                  <a href="https://www.bunkhousehotels.com/hotel-san-jose" target="_blank" rel="noopener noreferrer">Hotel San José</a>
+                </dd>
+              </div>
+            </dl>
           </div>
         </div>
       </section>
 
-      <!-- Page 3: Still Austin -->
-      <section class="slide" data-index="3" data-slug="still-austin" data-theme="still-austin" aria-label="3. Still Austin" hidden>
-        <div class="slide-grid">
-          <div class="plate-wrap" data-tap-stage>
-            <div class="plate">
+      <!-- PAGE 3: STILL AUSTIN (Overlapping Vinyl Lounge + Turntable print collage) -->
+      <section class="slide slide--still-austin" data-index="3" data-slug="still-austin" data-theme="still-austin" aria-label="3. Still Austin" hidden>
+        <div class="slide-inner still-layout" data-drag-layer>
+          <div class="still-visuals">
+            <div class="still-photo-tall" data-parallax="1.2">
               <picture>
-                <source srcset="images/still-austin.webp" type="image/webp" />
-                <img src="images/still-austin.jpg" alt="Warm amber-lit whiskey cocktail bar with shelves of vinyl records, backlit bourbon bottles, and a rocks glass on dark walnut" width="864" height="1152" loading="lazy" decoding="async" />
+                <source srcset="images/venues/still-vinyls.webp" type="image/webp" />
+                <img src="images/venues/still-vinyls.jpg" alt="Vinyl shelves and velvet chairs inside The Still Austin Quarter" width="800" height="1200" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <div class="still-photo-float" data-parallax="1.5">
+              <picture>
+                <source srcset="images/venues/still-turntable.webp" type="image/webp" />
+                <img src="images/venues/still-turntable.jpg" alt="Still Austin whiskey glass and bourbon bottle beside a turntable" width="1200" height="799" loading="lazy" decoding="async" />
               </picture>
             </div>
           </div>
 
-          <div class="copy-col">
-            <div class="copy-inner">
-              <h2 class="display-title" data-reveal>Still Austin</h2>
-              <p class="lead" data-reveal>Whiskey cocktail bar and 5,000-record vinyl listening lounge at The Quarter, or a 60-minute distillery tour.</p>
-              <dl class="facts" data-reveal>
-                <div class="fact-row">
-                  <dt>Hours</dt>
-                  <dd>Wed–Thu 12–10 pm · Fri–Sat 11 am – midnight</dd>
-                </div>
-                <div class="fact-row">
-                  <dt>Tours</dt>
-                  <dd>Daily 60 min · $30 (Sat Grain to Glass $55)</dd>
-                </div>
-                <div class="fact-row">
-                  <dt>Place</dt>
-                  <dd>4211 Willow Springs Rd · Walk-ins welcome</dd>
-                </div>
-              </dl>
-              <div class="actions" data-reveal>
-                <a class="text-link is-primary" href="https://www.stillaustin.com/tours" target="_blank" rel="noopener noreferrer">Book a tour</a>
-                <a class="text-link" href="https://www.stillaustin.com/still-austin-quarter" target="_blank" rel="noopener noreferrer">The Quarter</a>
+          <div class="still-copy">
+            <h2 class="display-title" data-reveal>Still Austin</h2>
+            <p class="spot-desc" data-reveal>Whiskey cocktail + listening bar, or a distillery tour</p>
+
+            <dl class="meta-grid" data-reveal>
+              <div class="meta-item">
+                <dt>When</dt>
+                <dd>Everyday</dd>
               </div>
-            </div>
+              <div class="meta-item">
+                <dt>Location</dt>
+                <dd>4211 Willow Springs Rd</dd>
+              </div>
+              <div class="meta-item">
+                <dt>Website</dt>
+                <dd class="meta-links">
+                  <a href="https://www.stillaustin.com/still-austin-quarter" target="_blank" rel="noopener noreferrer">stillaustin.com</a>
+                  <a href="https://www.stillaustin.com/tours" target="_blank" rel="noopener noreferrer">Distillery tours</a>
+                </dd>
+              </div>
+            </dl>
           </div>
         </div>
       </section>
 
-      <!-- Page 4: Bathe -->
-      <section class="slide" data-index="4" data-slug="bathe" data-theme="bathe" aria-label="4. Bathe" hidden>
-        <div class="slide-grid">
-          <div class="plate-wrap" data-tap-stage>
-            <div class="plate">
+      <!-- PAGE 4: BATHE (Nocturnal obsidian contrast triptych: twilight patio + cedar heat + icy plunge) -->
+      <section class="slide slide--bathe" data-index="4" data-slug="bathe" data-theme="bathe" aria-label="4. Bathe" hidden>
+        <div class="slide-inner bathe-layout" data-drag-layer>
+          <div class="bathe-visuals">
+            <div class="bathe-hero" data-parallax="1.2">
               <picture>
-                <source srcset="images/bathe.webp" type="image/webp" />
-                <img src="images/bathe.jpg" alt="Dark charred cedar Finnish sauna glowing warmly beside a steaming stone plunge pool, eucalyptus stems, and a ceramic teacup" width="864" height="1152" loading="lazy" decoding="async" />
+                <source srcset="images/venues/bathe-night.webp" type="image/webp" />
+                <img src="images/venues/bathe-night.jpg" alt="Bathe Austin outdoor bathhouse at dusk with warm glowing orbs and sauna" width="1200" height="669" loading="lazy" decoding="async" />
               </picture>
+            </div>
+            <div class="bathe-pair">
+              <div class="bathe-tile" data-parallax="1.38">
+                <picture>
+                  <source srcset="images/venues/bathe-cedar.webp" type="image/webp" />
+                  <img src="images/venues/bathe-cedar.jpg" alt="Warm cedar wood sauna interior at Bathe Austin" width="1200" height="800" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+              <div class="bathe-tile" data-parallax="1.5">
+                <picture>
+                  <source srcset="images/venues/bathe-cold.webp" type="image/webp" />
+                  <img src="images/venues/bathe-cold.jpg" alt="Cold plunge pool beside cedar deck at Bathe Austin" width="1200" height="800" loading="lazy" decoding="async" />
+                </picture>
+              </div>
             </div>
           </div>
 
-          <div class="copy-col">
-            <div class="copy-inner">
-              <h2 class="display-title" data-reveal>Bathe</h2>
-              <p class="lead" data-reveal>Modern bathhouse for sauna, cold plunge, mineral soaking tubs, and quiet tea in the garden.</p>
-              <dl class="facts" data-reveal>
-                <div class="fact-row">
-                  <dt>Hours</dt>
-                  <dd>Daily · 8 am – 10 pm</dd>
-                </div>
-                <div class="fact-row">
-                  <dt>Soak</dt>
-                  <dd>2 hours · $55 (Mon–Thu before noon $33)</dd>
-                </div>
-                <div class="fact-row">
-                  <dt>Place</dt>
-                  <dd>2922 E Cesar Chavez St · Swimwear required</dd>
-                </div>
-              </dl>
-              <div class="actions" data-reveal>
-                <a class="text-link is-primary" href="https://www.batheaustin.com/contrast-therapy-austin" target="_blank" rel="noopener noreferrer">Book a soak</a>
+          <div class="bathe-copy">
+            <h2 class="display-title" data-reveal>BATHE</h2>
+            <p class="spot-desc" data-reveal>Sauna + cold plunge + tea</p>
+
+            <dl class="meta-grid" data-reveal>
+              <div class="meta-item">
+                <dt>When</dt>
+                <dd>Everyday</dd>
               </div>
-            </div>
+              <div class="meta-item">
+                <dt>Location</dt>
+                <dd>2922 E Cesar Chavez St</dd>
+              </div>
+              <div class="meta-item">
+                <dt>Website</dt>
+                <dd class="meta-links">
+                  <a href="https://www.batheaustin.com/contrast-therapy-austin" target="_blank" rel="noopener noreferrer">batheaustin.com</a>
+                </dd>
+              </div>
+            </dl>
           </div>
         </div>
       </section>
 
-      <!-- Page 5: Leona Botanical Café -->
-      <section class="slide" data-index="5" data-slug="leona" data-theme="leona" aria-label="5. Leona Botanical Café" hidden>
-        <div class="slide-grid">
-          <div class="plate-wrap" data-tap-stage>
-            <div class="plate">
+      <!-- PAGE 5: LEONA BOTANICAL CAFÉ (Signature olive-moss band framing asymmetric botanical courtyard duo) -->
+      <section class="slide slide--leona" data-index="5" data-slug="leona" data-theme="leona" aria-label="5. Leona Botanical Café" hidden>
+        <div class="slide-inner leona-layout" data-drag-layer>
+          <div class="leona-band">
+            <div class="leona-photo-tall" data-parallax="1.25">
               <picture>
-                <source srcset="images/leona.webp" type="image/webp" />
-                <img src="images/leona.jpg" alt="Sunlit glass-and-steel greenhouse cafe under live oaks with iced matcha and espresso on a concrete patio table" width="864" height="1152" loading="lazy" decoding="async" />
+                <source srcset="images/venues/leona-drinks.webp" type="image/webp" />
+                <img src="images/venues/leona-drinks.jpg" alt="Sunlit live oak courtyard and sage patio chairs at Leona Botanical Café" width="900" height="1200" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <div class="leona-photo-wide" data-parallax="1.45">
+              <picture>
+                <source srcset="images/venues/leona-pavilion.webp" type="image/webp" />
+                <img src="images/venues/leona-pavilion.jpg" alt="Glass pavilion interior with velvet lounge chairs at Leona Botanical Café" width="1200" height="900" loading="lazy" decoding="async" />
               </picture>
             </div>
           </div>
 
-          <div class="copy-col">
-            <div class="copy-inner">
-              <h2 class="display-title" data-reveal>Leona Botanical Café</h2>
-              <p class="lead" data-reveal>If we run out of things to do — a sunlit glass pavilion and shaded oak courtyard for coffee, matcha, and easy drinks.</p>
-              <dl class="facts" data-reveal>
-                <div class="fact-row">
-                  <dt>Hours</dt>
-                  <dd>Daily · 7:30 am – 11 pm</dd>
-                </div>
-                <div class="fact-row">
-                  <dt>Place</dt>
-                  <dd>6405 Brodie Ln</dd>
-                </div>
-              </dl>
-              <div class="actions" data-reveal>
-                <a class="text-link is-primary" href="https://www.leonacafebar.com/" target="_blank" rel="noopener noreferrer">Visit Leona</a>
+          <div class="leona-copy">
+            <h2 class="display-title" data-reveal>Leona Botanical Café</h2>
+            <p class="spot-desc" data-reveal>If we run out of things to do</p>
+
+            <dl class="meta-grid" data-reveal>
+              <div class="meta-item">
+                <dt>When</dt>
+                <dd>Everyday</dd>
               </div>
-            </div>
+              <div class="meta-item">
+                <dt>Location</dt>
+                <dd>6405 Brodie Ln</dd>
+              </div>
+              <div class="meta-item">
+                <dt>Website</dt>
+                <dd class="meta-links">
+                  <a href="https://www.leonacafebar.com/" target="_blank" rel="noopener noreferrer">leonacafebar.com</a>
+                </dd>
+              </div>
+            </dl>
           </div>
         </div>
       </section>
@@ -299,6 +348,7 @@
 
   <script src="vendor/gsap.min.js" defer></script>
   <script src="vendor/Observer.min.js" defer></script>
+  <script src="vendor/SplitText.min.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>
